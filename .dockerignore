@@ -1,0 +1,15 @@
+.env
+.venv
+.git
+.github
+tests
+docs
+__pycache__
+evals/results
+web
+web-old
+frontend/node_modules
+frontend/.next
+frontend/out
+frontend/test-results
+frontend/playwright-report
