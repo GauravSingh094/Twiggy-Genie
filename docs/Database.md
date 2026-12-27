@@ -1,6 +1,6 @@
 # Database
 
-**Author:** Gaurav Singh. Postgres 16. This schema and seed script were run on Postgres 16 with the real dataset.
+Postgres 16. This schema and seed script were run on Postgres 16 with the dataset.
 
 ## 1. Tables
 ```mermaid

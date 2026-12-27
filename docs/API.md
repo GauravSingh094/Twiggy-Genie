@@ -1,12 +1,12 @@
 # REST API
 
-**Author:** Gaurav Singh. Used by the Genie website. AI clients use [MCP.md](MCP.md).
+Used by the Genie website. AI clients use [MCP.md](MCP.md).
 
 - Base path: `/api`. JSON in and out. Interactive docs at `/docs`.
 - Auth: session cookie, or `Authorization: Bearer <token>`.
 - The user always comes from the token. **No endpoint accepts a user id.**
 
-## 1. Required by the judges
+## 1. Eval token endpoint
 ### `POST /api/eval/token`
 Creates a **new** user every time. No login needed.
 

@@ -1,11 +1,9 @@
 # Auth
 
-**Author:** Gaurav Singh
-
 ## 1. One token system for everything
-The website, the MCP server and the judges' tests use the same kind of token: a random string.
+The website, the MCP server and the eval API use the same kind of token: a random string.
 
-| | Website | MCP client | Judges |
+| | Website | MCP client | Eval client |
 |---|---|---|---|
 | How you get it | Log in | Profile → Create MCP token | `POST /api/eval/token` |
 | How it is sent | `HttpOnly` cookie | Bearer header | Bearer header |
@@ -52,7 +50,7 @@ A cancelled token must stop working at once, even for a client that is already c
 | Eval token | 60 per minute per IP |
 | Chat | 20 messages per minute per user |
 
-The eval endpoint is public because the brief requires it. It can only create a new empty user, never open an existing one.
+The eval endpoint is public so external clients and automated tests can provision isolated test users. It can only create a new empty user, never open an existing one.
 
 ## 8. Never
 - Log tokens, passwords or `Authorization` headers

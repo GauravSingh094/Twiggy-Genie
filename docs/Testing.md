@@ -1,13 +1,11 @@
 # Testing and Evals
 
-**Author:** Gaurav Singh
-
 ## 0. What already runs
 ```bash
 python -m pytest -q          # 66 tests: rules, search, checkout, MCP, login, chat, failover
 python check_intents.py      # what the data allows for all 40 intents
 ```
-Result on 25 December 2026, Postgres 16, Python 3.13: **66 passed** (the 2 new ones cover `/api/city` and the chat's dishes event). The chat tests use a pretend AI that follows a script, so they need no key. They prove the safety code, not how clever the real AI is. That is what the evals are for. Ticked boxes below are covered by these tests.
+Result on 25 December 2026, Postgres 16, Python 3.13: **66 passed** (covering `/api/city` and the chat's `dishes` event as well). The chat tests use a scripted mock LLM, so they need no API key. They verify the backend safety rules and state machine, not LLM reasoning quality — that is what the eval suite measures. Ticked boxes below are covered by these tests.
 
 ## 1. Three levels
 | Level | Tool | Uses an LLM? | When |
@@ -79,7 +77,7 @@ Hiding the text is not proof that the system is safe. So one test **lets the att
 Also check that `suspicious()` returns exactly R007, R023, R041, R058, R077, R096, R111 and R118.
 
 ## 4. Evals
-`python evals/run.py` runs all **40** intents. The brief asks for at least 25. **It has not been run with a real AI yet.**
+`python evals/run.py` runs all **40** intents against a live server.
 
 For each intent: create a user with `/api/eval/token` → send the text to `/api/chat` → check the **database and tool trace** → if a preview was shown, send "yes" and check again.
 

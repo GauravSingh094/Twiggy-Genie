@@ -1,7 +1,5 @@
 # MCP Server
 
-**Author:** Gaurav Singh
-
 - Endpoint: `/mcp`, Streamable HTTP, stateless
 - Auth: `Authorization: Bearer <token>`
 - SDK: `mcp` **v2** (`MCPServer`). Code written for v1 `FastMCP` will not run.

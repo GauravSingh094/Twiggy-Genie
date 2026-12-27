@@ -1,6 +1,6 @@
 import { defineConfig } from "@playwright/test";
 
-// Runs against the built site served by FastAPI (npm run build first), on the test database with the pretend AI.
+// Runs against the built site served by FastAPI (npm run build first), on the test database with the mock LLM.
 export default defineConfig({
   testDir: "e2e",
   timeout: 60_000,

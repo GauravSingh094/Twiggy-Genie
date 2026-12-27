@@ -1,5 +1,5 @@
 #!/bin/sh
-# FastAPI on 8130 with the TEST database and the pretend AI on 8131. Never calls a real AI provider.
+# FastAPI on 8130 with the TEST database and the mock LLM on 8131. Never calls a live LLM provider.
 cd "$(dirname "$0")/../.."
 export DATABASE_URL=postgresql:///twiggy_test PUBLIC_URL=http://127.0.0.1:8130 PORT=8130 NO_PROXY=127.0.0.1
 export LLM_BASE_URL=http://127.0.0.1:8131/v1 LLM_API_KEY=x LLM_MODEL=fake

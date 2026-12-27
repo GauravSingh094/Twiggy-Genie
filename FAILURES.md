@@ -1,6 +1,6 @@
 # Failures
 
-**Author:** Gaurav Singh. Real failures found while running Genie with a real AI, what caused them, and what changed. Every number below comes from a real run on 24–25 December 2026, local server, Bengaluru, veg, peanut allergy.
+Real failures found while running Genie against live LLMs, what caused them, and what changed. Numbers below come from local runs on 24–25 December 2026 (Bengaluru, veg, peanut allergy).
 
 ## 1. Genie refused an order at night although the restaurant could take it
 **What failed.** At 00:23 India time, Groq (`openai/gpt-oss-120b`) was asked "Order me a veg dinner under 350 from a place that is open right now". The search found 261 safe dishes in 18 restaurants, but Genie said: *"No restaurant is open right now for dinner."* After the user said yes, it added Pav Bhaji, ₹114, and the preview passed the server's own "is the restaurant open" check. So the refusal was wrong.
@@ -38,7 +38,7 @@
 
 **Why.** While streaming, Gemini repeats the token count in every chunk: 6 times in a short test reply. Groq repeats it twice. Genie added every copy.
 
-**What changed.** For each LLM call, Genie keeps only the last count and adds it once. The pretend AI in the tests now repeats the count too, and a test checks it is added once.
+**What changed.** For each LLM call, Genie keeps only the last count and adds it once. The mock LLM in the tests now repeats the count too, and a test checks it is added once.
 
 **Before and after.** The same 3 messages, both versions counted correctly, average input tokens per LLM call with Gemini:
 | Message | Old code | New code (shorter tool results, older tool results dropped) |
@@ -61,6 +61,6 @@
 - Genie's text is shown line by line, and `hide_ids` removes any "confirmation id/code/number …" first. Any id the AI writes is made up, because it never gets the real one.
 - If the user said "order", "get me", "add", "mangwa do" and similar, a search found safe dishes, but the AI added nothing, the app reminds it once to add the best match and preview, or to say why not. "Show me…" is not affected.
 
-**Tests (pretend AI).** A reply with "(Confirmation ID: b52cb3fa)" reaches the user and the saved chat without it. "Order me some rice", where the AI only lists options, ends with one dish in the cart and a preview. "Show me some rice" leaves the cart empty.
+**Tests (mock LLM).** A reply with "(Confirmation ID: b52cb3fa)" reaches the user and the saved chat without it. "Order me some rice", where the AI only lists options, ends with one dish in the cart and a preview. "Show me some rice" leaves the cart empty.
 
 **With the real AI (Gemini, 25 December):** "order something spicy under 300" added Kadai Paneer, ₹184, showed a preview with a ₹299 limit, and "yes" placed exactly one order. No id appeared in any reply.

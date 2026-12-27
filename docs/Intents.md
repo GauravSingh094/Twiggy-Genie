@@ -1,6 +1,4 @@
-# Intents: every scenario and the right behaviour
-
-**Author:** Gaurav Singh
+# Intents: expected behaviour
 
 All 40 sample intents were checked against the real dataset with the rules in [ARCHITECTURE.md](../ARCHITECTURE.md): open restaurants only, ETA at 25 km/h from the city centre. Run `python check_intents.py` to reproduce the counts. The dishes below are **examples** of a good answer, not the only correct one. Genie itself has not been run yet.
 
@@ -40,7 +38,7 @@ The 40 intents use only **13 different sentences**. The city and profile change 
 **How to read each request**
 - **"Spicy"** means spice level 4 or 5. If nothing matches, try 3 and say so.
 - **"Light"** means spice 0 or 1, and prefer Healthy or South Indian. This is our reading. The data has no calorie field.
-- **"For two"** means quantity 2 of the same dish. These intents give no budget, but the brief's own example uses ₹500, so prefer pairs within ₹500.
+- **"For two"** means quantity 2 of the same dish. These intents give no budget, so prefer pairs within ₹500 as a default.
 - **"Order" or "get me"** (1, 2, 5, 6) allows adding to the cart. A plain request such as "a dessert under 150" is safest as a suggestion plus "Shall I add it?".
 - **"Under 350"** is the limit for the whole cart and means ₹349 or less. "Up to 350" would include ₹350.
 - **"Dinner", "lunch", "food"** mean a meal, so skip the Desserts cuisine. Without this rule, the top Jain result in Delhi is Rasmalai.

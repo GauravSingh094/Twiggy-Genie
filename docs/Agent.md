@@ -1,7 +1,5 @@
 # Genie Agent
 
-**Author:** Gaurav Singh
-
 ## 1. How it works
 Genie is a short loop, not a framework. It connects to our own `/mcp` with the user's token, so it has exactly the same powers as Claude or Cursor.
 

@@ -1,7 +1,5 @@
 # Debugging
 
-**Author:** Gaurav Singh
-
 ## 1. Find the broken layer first
 Test from the bottom up. Stop at the first failure.
 
@@ -64,7 +62,7 @@ If step 4 works and step 5 fails, the backend is fine and the problem is in the 
 Log one line per tool call: time, request id, user id, tool, `code`, duration. **Never log tokens, passwords or full chat messages.**
 
 ## 7. Record every real bug
-Add it to `FAILURES.md`. You will need one for the walkthrough.
+Add it to `FAILURES.md` so the cause and fix are documented.
 
 ```
 Date:

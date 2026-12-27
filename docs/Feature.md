@@ -1,12 +1,12 @@
 # Features
 
-**Author:** Gaurav Singh. Priority: **P0** must work, **P1** good to have, **P2** bonus.
+Priority: **P0** core, **P1** secondary, **P2** optional.
 
 ## 1. Backend
 | # | Feature | Priority | Example |
 |---|---|---|---|
 | 1 | Account and food profile | P0 | Jain, no peanut, ₹500 budget |
-| 2 | Judges' test token | P0 | One call creates a ready user |
+| 2 | Eval test token endpoint | P0 | One call creates a ready user |
 | 3 | Smart search | P0 | Spicy, under ₹300, within 30 minutes |
 | 4 | Safe menu | P0 | Shows safe dishes and says how many were hidden, and why |
 | 5 | Allergen and diet lock | P0 | Peanut dish is refused in every route |

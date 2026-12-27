@@ -1,6 +1,6 @@
 # Integration
 
-**Author:** Gaurav Singh. Replace `YOUR-APP` with the live address and `TOKEN` with a real token.
+Replace `YOUR-APP` with the live address and `TOKEN` with a real token.
 
 ## 1. MCP clients
 
@@ -53,7 +53,7 @@ Any host that runs a Docker container works.
 
 | Requirement | Why |
 |---|---|
-| Does not sleep | A slow first request could fail the judges' tests |
+| Does not sleep | Avoids cold-start timeouts on the first request |
 | Same region as the database | Each tool call makes several queries |
 | HTTPS | Tokens must be encrypted |
 | Supports streaming | Chat and tracking use SSE |

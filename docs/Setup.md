@@ -1,7 +1,5 @@
 # Setup and deployment
 
-**Author:** Gaurav Singh
-
 ## 1. Accounts you need
 | Need | Example | What you copy |
 |---|---|---|
@@ -62,7 +60,7 @@ Everything except the chat works without any `LLM` values. Fill in at least one 
 Use a **separate test database**, never the live one. On Windows, replace `python` with `.venv\Scripts\python`.
 ```bash
 python -m pytest -q                 # 66 tests, no AI key needed
-cd frontend && npx playwright test app  # 13 browser tests on twiggy_test with the pretend AI (build first; uses Google Chrome)
+cd frontend && npx playwright test app  # 13 browser tests on twiggy_test with the mock LLM (build first; uses Google Chrome)
 python check_intents.py             # what the dataset allows
 python evals/run.py --price-in X --price-out Y     # real AI, server must be running
 ```
@@ -75,11 +73,11 @@ X and Y are your provider's prices in dollars per 1 million tokens. If the provi
 4. Set the health check to `/health`.
 5. Open the address, sign up and make an order.
 6. Get a token and list the tools with the two commands in the [README](../README.md).
-7. Make sure it doesn't sleep. Many free plans do, and a slow first request can fail the judges' tests.
+7. Make sure it doesn't sleep. Many free plans spin down after inactivity, causing slow first requests.
 
 Run **one** server process, because login limits are kept in memory.
 
-### Our choice: Neon free + Render free
+### Example setup: Neon + Render (free tiers)
 - **Neon:** create a project in region **AWS Singapore**. Copy the **direct** connection string (the host without `-pooler`), ending in `?sslmode=require`. The app creates the tables and loads the data on its first start.
 - **Render:** New → Web Service → your GitHub repo → Runtime **Docker**, region **Singapore**, instance type **Free**, health check path `/health`. Render sets `PORT` itself. Environment: `DATABASE_URL` (Neon), `PUBLIC_URL` (`https://<name>.onrender.com`, no slash at the end), and the `LLM…` values from section 3. After the first deploy, check that `PUBLIC_URL` matches the real address, then redeploy.
 - **Keep it awake:** Render free stops a service after 15 minutes without requests, and the next request then waits about a minute. Use a free uptime monitor (for example UptimeRobot or cron-job.org) to open `https://<name>.onrender.com/` every 10 minutes. Ping `/`, not `/health`: `/` doesn't touch the database, so Neon can still sleep and save its free compute hours.

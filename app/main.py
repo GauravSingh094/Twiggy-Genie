@@ -70,7 +70,7 @@ class Chat(BaseModel):
     text: str = Field(min_length=1, max_length=1000)
     last_seen_message_id: int | None = None
 
-# ---------- judges ----------
+# ---------- eval token & health ----------
 
 @app.post("/api/eval/token")
 def eval_token(p: Profile, request: Request):

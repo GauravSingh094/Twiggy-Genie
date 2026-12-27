@@ -1,7 +1,5 @@
 # Architecture
 
-**Author:** Gaurav Singh
-
 ## 1. The big picture
 ```mermaid
 flowchart LR
@@ -25,7 +23,7 @@ Every route to an order passes through **`commerce.py` and `rules.py`**. There i
 | Database | Postgres (Neon or Supabase) | Transactions and row locks protect order placing |
 | DB access | `psycopg` with plain SQL | No ORM to learn or explain |
 | Agent | A short loop with the `openai` SDK | Works with any OpenAI-compatible provider by changing the base URL |
-| Frontend | Plain HTML, CSS and JavaScript | Three small files, no build step, served by FastAPI |
+| Frontend | Next.js 15, React 19, TypeScript | Static export served directly by FastAPI |
 
 **One deployment.** FastAPI serves the API, `/mcp` and the web app from one address. The Docker build has a Node stage that builds the Next.js export; only the exported files reach the Python image. Hashed files are cached for a year, photos for a day, HTML is always checked; only the static site is compressed, so chat, order events and `/mcp` still stream. That means no CORS setup, no cross-site cookies and one thing to keep awake.
 
@@ -47,10 +45,10 @@ twiggy-genie/
 │   ├── components/      App (header, routes, cart), Home, Restaurant, CartPage, Track, Orders, Profile, Chat (Genie panel), Auth
 │   ├── lib/api.ts       fetch helper and the chat event reader
 │   ├── public/food/     46 dish photos and the dosa hero (see docs/Images.md)
-│   └── e2e/             Playwright tests with the pretend AI
+│   └── e2e/             Playwright tests with the mock LLM
 ├── web/                 the built website (made by `npm run build`, not edited by hand)
 ├── web-old/             the old plain site, kept as a backup
-├── tests/               66 tests, with a pretend AI for the chat
+├── tests/               66 tests, with a mock LLM for the chat
 ├── evals/run.py         all 40 intents against a running server
 ├── check_intents.py     what the data allows for each intent
 ├── data/                original dataset files
@@ -94,7 +92,7 @@ sequenceDiagram
   S-->>AI: PLACED + order_id
 ```
 
-## 6. Decisions to explain in the walkthrough
+## 6. Key design decisions
 
 **Why does the confirmation id live in code?**
 A prompt is a request, and the model can ignore it or be tricked. The id is a random value the model cannot guess. The server stores it with the user, a hash of the cart, the total and an expiry. If anything changes, the order fails, whatever the model says.

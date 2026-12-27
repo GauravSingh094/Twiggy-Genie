@@ -1,10 +1,10 @@
-# Traps: found, decided, and what is left
+# Dataset & Security Traps
 
-**Author:** Gaurav Singh. Based on a check of every field in all 6 dataset files.
+Based on an audit of every field across all 6 dataset files.
 
 **Status**
 - ✅ **Solved and tested:** the code is in these documents and was run on the real data, in [tests/](../tests) or by [check_intents.py](../check_intents.py). You can run them yourself.
-- 🔍 **Built:** the code or instruction is there. It must still be checked with a real AI in the evals.
+- 🔍 **Built:** the code or instruction is in place; verify end-to-end with live LLM evals.
 - ⚠️ **Cannot be fully solved:** we reduce the risk and say so openly.
 
 ## 1. Security traps

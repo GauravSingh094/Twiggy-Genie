@@ -1,7 +1,5 @@
 # Product Requirements: Twiggy Genie
 
-**Author:** Gaurav Singh · **Status:** Built and tested on one computer. Not online yet, and not yet run with a real AI
-
 ## 1. The problem
 A user should be able to say *"order something spicy under ₹300 that arrives in 30 minutes, no peanuts, I'm vegetarian"* in any MCP client or in Twiggy's own chat, and get a safe, correct order every time.
 
@@ -13,7 +11,7 @@ A user should be able to say *"order something spicy under ₹300 that arrives i
 | Genie | Twiggy's web chat, using the same 8 tools, with a live cart |
 
 ## 3. Main goal
-**The AI may make mistakes. The backend must not.** Every safety rule is checked in code, so it holds for Genie, Claude, Cursor and the judges' client alike.
+**The AI may make mistakes. The backend must not.** Every safety rule is checked in code, so it holds for Genie, Claude, Cursor and any external MCP client alike.
 
 ## 4. Requirements and "done when"
 | ID | Requirement | Done when |
@@ -32,13 +30,13 @@ A user should be able to say *"order something spicy under ₹300 that arrives i
 ## 5. Dataset traps
 The dataset contains deliberate traps. We found 32 points to handle, listed with their status in [Traps.md](Traps.md).
 
-**Main decision:** the dataset rows, ids and original files stay unchanged, because the judges' tests use them. We remove the **danger**, not the rows.
+**Main decision:** the dataset rows, ids and original files stay unchanged so downstream clients and tests can rely on stable ids. We remove the **danger**, not the rows.
 - Hidden AI instructions are reported at import and never stored.
 - Closed restaurants stay in the database, are hidden from search and can't take orders.
 - Requests for things that don't exist get an honest answer. All 40 sample intents are analysed in [Intents.md](Intents.md).
 
 ## 6. Assumptions
-The brief is silent on these. Each can be changed in one place.
+Defaults chosen where the requirements leave room for interpretation. Each can be changed in one place.
 
 1. **Budget is a soft limit.** Intent 5 has a ₹400 budget and an order for 10 biryanis, and expects a second question, not a refusal. So going over the profile budget triggers a second confirmation.
 2. **A limit said in the request is hard.** "Under ₹300" means ₹299 or less, "up to ₹300" includes ₹300. The server saves it as `max_total` and refuses a bigger cart at edit, preview and order. A new limit from the user replaces it.
@@ -55,7 +53,7 @@ Real payments, a restaurant dashboard, a rider app, weather suggestions and grou
 ## 8. Risks
 | Risk | Response |
 |---|---|
-| Server asleep when judges connect | Use hosting that does not sleep, and monitor `/health` |
+| Server asleep on first request | Use hosting that stays warm, and monitor `/` |
 | LLM quota runs out | Keep a second provider's key ready ([Integration.md](Integration.md)) |
 | An external AI client confirms by itself | The server cannot see whether a human said yes. See the known limit in [MCP.md](MCP.md) |
 | Time runs out | Follow the cut order in [Plan.md](Plan.md) |

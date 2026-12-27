@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 
-// The real dataset, to check what the screen shows. Tests run on twiggy_test with the pretend AI (see e2e/serve.sh).
+// Uses the dataset to verify rendered UI against twiggy_test with the mock LLM (see e2e/serve.sh).
 const DATA: Record<string, { name: string; price: number; veg_type: string; allergens: string[]; restaurant_id: string }> =
   Object.fromEntries(JSON.parse(readFileSync("../data/dishes.json", "utf8")).map((d: { id: string }) => [d.id, d]));
 

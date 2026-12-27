@@ -1,7 +1,5 @@
 # Design: Genie web app
 
-**Author:** Gaurav Singh. Built after the backend passes its tests.
-
 ## 1. Principles
 1. **Safety is visible.** The user always sees which diet and allergens are being applied.
 2. **The cart is never a surprise.** It updates the moment a tool changes it.
